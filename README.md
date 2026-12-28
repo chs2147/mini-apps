@@ -35,6 +35,7 @@
 | 📸 [PDF 페이지 캡처기](https://capture-docs-production.up.railway.app/) | PDF 파일에서 원하는 페이지를 이미지로 캡처해 ZIP으로 다운로드 |
 | 🌀 [Typhoon Lens](https://chs2147.github.io/zoom-earth/) | JTWC 공식 태풍 진로와 GFS 16일·ICON 7.5일 바람·강수·위성 예보를 한눈에 보는 날씨 지도 |
 | 🏁 [Marble Circuits](https://marble-circuits-championship.vercel.app/) | 6개 팀의 구슬이 9개 3D 물리 서킷에서 펼치는 실시간 마블 레이싱 챔피언십 |
+| 🎯 [CAROMBO ARENA](https://carombo-arena.vercel.app/) | 당겨서 놓으면 판 밖으로! AI 연습·친구 방 코드·랭크전·레이드까지 즐기는 실시간 알까기 대전 게임 |
 
 ---
 

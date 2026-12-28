@@ -27,6 +27,7 @@ const APPS = [
   { id: 'capture-docs', title: 'PDF 페이지 캡처기', desc: 'PDF 파일에서 원하는 페이지를 이미지로 캡처해 ZIP으로 다운로드할 수 있는 도구.', icon: '📸', color: 'amber', href: 'https://capture-docs-production.up.railway.app/', category: 'exclusive', external: true, released: '2026-07-12T09:00:00', devices: ['desktop', 'mobile'] },
   { id: 'typhoon-lens', title: 'Typhoon Lens', desc: 'JTWC 공식 태풍 진로와 GFS 16일·ICON 7.5일 바람·강수·위성 예보를 한눈에 보는 날씨 지도.', icon: '🌀', color: 'cyan', href: 'https://chs2147.github.io/zoom-earth/', category: 'exclusive', external: true, released: '2026-12-28T14:50:00', devices: ['desktop', 'mobile'] },
   { id: 'marble-circuits', title: 'Marble Circuits', desc: '6개 팀의 구슬이 9개 3D 물리 서킷에서 펼치는 실시간 마블 레이싱 챔피언십.', icon: '🏁', color: 'mint', href: 'https://marble-circuits-championship.vercel.app/', category: 'exclusive', external: true, released: '2026-12-28T14:50:01', devices: ['desktop', 'mobile'] },
+  { id: 'carombo-arena', title: 'CAROMBO ARENA', desc: '당겨서 놓으면 판 밖으로! AI 연습·친구 방 코드·랭크전·레이드까지 즐기는 실시간 알까기 대전 게임.', icon: '🎯', color: 'orange', href: 'https://carombo-arena.vercel.app/', category: 'exclusive', external: true, released: '2026-12-28T16:25:00', devices: ['desktop', 'mobile'], features: ['online'] },
 ];
 
 const CATEGORY_META = {
