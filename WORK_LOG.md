@@ -22,8 +22,9 @@
 | 2026-07-18 | Exclusive에 외부 앱 6번째 추가: 3D 체스(`threedchess-mpjo.onrender.com`) — 제작자가 본인이 아닌 지인(TJ.Choi)이라 "Made by TJ.Choi" 뱃지 표시, devices 미지정으로 기기 뱃지 없음. 이후 사용자가 지원 스펙(데스크탑/모바일/온라인 대전)을 뒤늦게 알려줘 devices를 채우고, "온라인 대전"처럼 기기 지원과 성격이 다른 항목을 위해 `features`/`FEATURE_META`/`featureBadgesHtml()` — device-badge와 다른 시안색 "기능 배지" — 를 신설. 앞으로 신규 앱 추가 시 지원 스펙이 누락되면 추가 전에 먼저 질문하도록 규칙화 |
 | 2026-12-28 | **JINI Apps Collection 전면 디자인 개편** (`redesign/jini-apps-collection` 브랜치): 보라색 글래스 초기 디자인을 옵시디언(`#0B0C0F`) + 샴페인 샌드(`#E8C589`) + 민트 틸(`#5EEAD4`) 스튜디오 컨셉(시안 C)으로 개편. 공통 스타일/런타임을 `portal.css`·`portal.js`로 분리하고, 전용 2×2 벤토 타일 엠블럼(헤더·`favicon.svg`) 및 공식 산본지니 `M1` 화이트 모노크롬 크레딧(푸터) 적용. `Space Grotesk` + `SUIT Variable` + `JetBrains Mono` 서체 도입, GPU 가속 CSS+SVG 배경 모션 패턴, 3단 플렉스 Pick 카드 덱, 무한 앱 티커, 실시간 검색(`⌘K`)·카테고리/기기 필터, 슬롯머신 랜덤 앱 런처, 3D 미세 틸트/리플 효과 구현. 기존 섹션 카운트 불일치 및 `category.html` 동적 타이틀/OG 메타데이터 누락도 함께 해결 |
 | 2026-12-28 | Exclusive 외부 앱 **3D 체스**(`threedchess-mpjo.onrender.com`) 서비스 종료 확인으로 `apps-data.js` 및 `README.md`에서 카드 내림 (`apps-data.js?v=9` 갱신) |
+| 2026-12-28 | Exclusive 외부 앱 2종 추가: **Typhoon Lens**(`chs2147.github.io/zoom-earth/`), **Marble Circuits**(`marble-circuits-championship.vercel.app/`) — 모두 본인 제작(`author` 미표기), 데스크탑·모바일 지원(사용자 명시), Featured/Pick 최신 추천 자동 배치 (`apps-data.js?v=10` 갱신) |
 
-## 현재 앱 목록 (16개, 자체 제작 11 + 외부 링크 5)
+## 현재 앱 목록 (18개, 자체 제작 11 + 외부 링크 7)
 
 `apps-data.js`가 단일 소스(source of truth). 카테고리·출시일·업데이트일·기기지원 여부를 여기서 관리한다.
 
@@ -45,8 +46,10 @@
 | markdown-maker | 마크다운 메이커 *(외부 링크)* | exclusive | desktop, mobile |
 | kospi-predictor | KOSPI 예측기 *(외부 링크, Made by TJ.Choi)* | exclusive | desktop, mobile |
 | capture-docs | PDF 페이지 캡처기 *(외부 링크)* | exclusive | desktop, mobile |
+| typhoon-lens | Typhoon Lens *(외부 링크)* | exclusive | desktop, mobile |
+| marble-circuits | Marble Circuits *(외부 링크)* | exclusive | desktop, mobile |
 
-카테고리: ⭐ Exclusive(5, 외부 링크 전용) · 🎮 게임(6) · 🛠️ 도구 & 크리에이티브(3) · 🧘 라이프스타일(2).
+카테고리: ⭐ Exclusive(7, 외부 링크 전용) · 🎮 게임(6) · 🛠️ 도구 & 크리에이티브(3) · 🧘 라이프스타일(2).
 
 ## 랜딩 페이지 구조 (현재)
 
