@@ -1,4 +1,4 @@
-# 🎮 Mini Apps
+# JINI Apps Collection (`mini-apps`)
 
 작고 재미있는 미니 앱 모음. 순수 HTML · CSS · JS로만 구동됩니다.
 
@@ -41,7 +41,12 @@
 
 ```
 mini-apps/
-├── index.html          # 랜딩 페이지
+├── index.html          # JINI Apps Collection 랜딩 페이지
+├── category.html       # 카테고리별 전체 보기 페이지
+├── apps-data.js        # 앱 메타데이터 단일 소스
+├── portal.css          # 포털 공통 스타일 & 배경 모션 패턴
+├── portal.js           # 포털 공통 렌더링 & 인터랙션 런타임
+├── favicon.svg         # 2×2 벤토 타일 파비콘
 └── apps/
     ├── mbti/
     │   └── index.html

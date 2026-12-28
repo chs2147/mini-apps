@@ -3,237 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>카테고리 · Mini Apps</title>
-<meta name="theme-color" content="#0d0d1a">
+<title>카테고리 · JINI Apps Collection</title>
+<meta name="description" content="JINI Apps Collection 카테고리별 웹 미니앱 목록.">
+<meta name="theme-color" content="#0B0C0F">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --c1: #0d0d1a;
-    --glass-bg: rgba(255,255,255,0.06);
-    --glass-border: rgba(255,255,255,0.12);
-    --text: #f0f0f5;
-    --text-sub: rgba(240,240,245,0.55);
-  }
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chs2147.github.io/mini-apps/category.html">
+<meta property="og:title" content="카테고리 · JINI Apps Collection">
+<meta property="og:description" content="설치 없이 브라우저에서 바로 즐기는 JINI Apps Collection 카테고리별 웹 미니앱 목록.">
+<meta property="og:image" content="https://chs2147.github.io/mini-apps/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
 
-  html, body {
-    min-height: 100vh;
-    font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
-    color: var(--text);
-    overflow-x: hidden;
-  }
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="카테고리 · JINI Apps Collection">
+<meta name="twitter:description" content="설치 없이 브라우저에서 바로 즐기는 JINI Apps Collection 카테고리별 웹 미니앱 목록.">
+<meta name="twitter:image" content="https://chs2147.github.io/mini-apps/og-image.png">
 
-  body {
-    background-color: var(--c1);
-    background-image:
-      radial-gradient(ellipse 80% 60% at 20% 20%, rgba(123,47,255,0.3) 0%, transparent 60%),
-      radial-gradient(ellipse 70% 50% at 80% 10%, rgba(0,198,255,0.2) 0%, transparent 55%),
-      radial-gradient(ellipse 60% 80% at 75% 80%, rgba(0,255,198,0.18) 0%, transparent 60%);
-  }
-
-  .back {
-    position: fixed;
-    top: 16px; left: 16px;
-    z-index: 30;
-    display: flex; align-items: center; gap: 6px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-sub);
-    text-decoration: none;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    padding: 7px 13px;
-    border-radius: 20px;
-    backdrop-filter: blur(12px);
-    transition: color 0.2s, background 0.2s;
-  }
-  .back:hover { color: var(--text); background: rgba(255,255,255,0.1); }
-
-  .page {
-    max-width: 1000px;
-    margin: 0 auto;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-    padding: 70px 24px 48px;
-  }
-
-  header { text-align: center; }
-  .eyebrow {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-sub);
-    margin-bottom: 12px;
-  }
-  h1 {
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #ffffff 0%, #a78bfa 45%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .subtitle { margin-top: 10px; color: var(--text-sub); font-size: 0.95rem; }
-  .section-monogram {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 0.72em; height: 0.72em;
-    border-radius: 0.22em;
-    font-size: 0.55em;
-    font-weight: 800;
-    color: #fff;
-    -webkit-text-fill-color: #fff;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
-    vertical-align: middle;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
-    width: 100%;
-  }
-
-  .card {
-    position: relative;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    padding: 30px 24px;
-    cursor: pointer;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    backdrop-filter: blur(20px) saturate(160%);
-    transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    opacity: 0;
-    animation: cardIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
-  }
-  @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
-  .card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255,255,255,0.22);
-    box-shadow: 0 18px 44px rgba(0,0,0,0.42), 0 0 36px var(--glow, rgba(123,47,255,0.25));
-  }
-
-  .card .icon { font-size: 2.2rem; }
-  .card .title { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; }
-  .card .desc { font-size: 0.84rem; color: var(--text-sub); line-height: 1.55; flex: 1; }
-  .author-badge {
-    align-self: flex-start;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 8px;
-    background: rgba(255,204,0,0.14);
-    border: 1px solid rgba(255,204,0,0.35);
-    color: #ffd43b;
-    white-space: nowrap;
-  }
-  .device-badges { display: flex; gap: 6px; flex-wrap: wrap; }
-  .device-badge {
-    font-size: 0.64rem;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: var(--text-sub);
-    white-space: nowrap;
-  }
-  .feature-badge {
-    font-size: 0.64rem;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: rgba(45,226,255,0.1);
-    border: 1px solid rgba(45,226,255,0.3);
-    color: #7fe9ff;
-    white-space: nowrap;
-  }
-  .card .arrow {
-    align-self: flex-end;
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12);
-    display: flex; align-items: center; justify-content: center;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .card:hover .arrow { background: rgba(255,255,255,0.16); transform: translateX(2px); }
-
-  .card[data-color="purple"] { --glow: rgba(123,47,255,0.3); }
-  .card[data-color="blue"]   { --glow: rgba(0,198,255,0.3); }
-  .card[data-color="mint"]   { --glow: rgba(0,255,198,0.3); }
-  .card[data-color="gold"]   { --glow: rgba(201,162,39,0.3); }
-  .card[data-color="pink"]   { --glow: rgba(255,46,154,0.3); }
-  .card[data-color="cyan"]   { --glow: rgba(45,226,255,0.3); }
-  .card[data-color="orange"] { --glow: rgba(255,140,0,0.3); }
-  .card[data-color="amber"]  { --glow: rgba(201,162,39,0.3); }
-  .card[data-color="rose"]   { --glow: rgba(255,99,132,0.3); }
-  .card[data-color="indigo"] { --glow: rgba(99,102,241,0.3); }
-  .card[data-color="teal"]   { --glow: rgba(20,184,166,0.3); }
-
-  .empty-msg { color: var(--text-sub); font-size: 0.95rem; text-align: center; }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="portal.css?v=1">
 </head>
 <body>
-<a class="back" href="index.html">← 홈으로</a>
-
-<div class="page">
-  <header>
-    <p class="eyebrow">Mini Apps Collection</p>
-    <h1 id="page-title">카테고리</h1>
-    <p class="subtitle" id="page-subtitle"></p>
-  </header>
-
-  <section class="grid" id="grid-root"></section>
-</div>
+<div id="portal-chrome"></div>
 
 <script src="apps-data.js?v=8"></script>
+<script src="portal.js?v=1"></script>
 <script>
-const params = new URLSearchParams(location.search);
-const cat = params.get('cat');
-const meta = CATEGORY_META[cat];
+(function () {
+  const P = window.JiniPortal;
+  const params = new URLSearchParams(location.search);
+  const initialCat = params.get('cat');
 
-const titleEl = document.getElementById('page-title');
-const subtitleEl = document.getElementById('page-subtitle');
-const gridEl = document.getElementById('grid-root');
+  const state = {
+    cat: CATEGORY_META[initialCat] ? initialCat : null,
+    device: 'all',
+    query: '',
+  };
 
-if (!meta) {
-  titleEl.textContent = '카테고리를 찾을 수 없어요';
-  subtitleEl.textContent = '홈으로 돌아가 다시 시도해주세요.';
-} else {
-  const catApps = APPS.filter(a => a.category === cat).sort((a, b) => new Date(a.released) - new Date(b.released));
-  titleEl.innerHTML = `${monogramHtml(cat)} ${meta.label}`;
-  subtitleEl.textContent = `${catApps.length}개의 앱`;
-
-  if (catApps.length === 0) {
-    gridEl.innerHTML = '<p class="empty-msg">아직 이 카테고리에 앱이 없어요.</p>';
-  } else {
-    gridEl.innerHTML = catApps.map(app => `
-      <a class="card" href="${app.href}" data-color="${app.color}" ${cardLinkAttrs(app)}>
-        <div class="icon">${app.icon}</div>
-        <div class="title">${app.title}</div>
-        <div class="desc">${app.desc}</div>
-        ${authorBadgeHtml(app)}
-        <div class="device-badges">${deviceBadgesHtml(app)}${featureBadgesHtml(app)}</div>
-        <div class="arrow">→</div>
-      </a>`).join('');
+  function updateDocumentMeta() {
+    if (state.cat && CATEGORY_META[state.cat]) {
+      document.title = `${CATEGORY_META[state.cat].label} · JINI Apps Collection`;
+    } else {
+      document.title = '카테고리 · JINI Apps Collection';
+    }
   }
-}
+
+  function renderCategoryContent() {
+    const headEl = document.getElementById('cat-header');
+    const gridEl = document.getElementById('cat-grid-root');
+    updateDocumentMeta();
+
+    if (!state.cat || !CATEGORY_META[state.cat]) {
+      headEl.innerHTML = `
+        <a class="cat-back-link" href="index.html">← 홈으로 돌아가기</a>
+        <h1 class="cat-h1">카테고리를 찾을 수 없어요</h1>
+        <p class="cat-sub">아래 카테고리 탭에서 원하시는 컬렉션을 선택하거나 홈으로 돌아가세요.</p>`;
+      gridEl.innerHTML = `<div class="empty-state">유효하지 않은 카테고리입니다.</div>`;
+      return;
+    }
+
+    const meta = CATEGORY_META[state.cat];
+    const allInCat = APPS.filter(a => a.category === state.cat)
+      .sort((a, b) => new Date(a.released) - new Date(b.released));
+    const filtered = allInCat.filter(a => P.matchesApp(a, state));
+
+    const subtitle = state.cat === 'exclusive'
+      ? `총 ${allInCat.length}개의 외부 호스팅 앱 · 클릭 시 새 탭에서 열립니다.`
+      : `총 ${allInCat.length}개의 앱이 등록되어 있습니다.`;
+
+    headEl.innerHTML = `
+      <a class="cat-back-link" href="index.html">← 홈으로 돌아가기</a>
+      <h1 class="cat-h1">${monogramHtml(state.cat)} ${meta.label} <span class="ma-sec-count">${filtered.length}</span></h1>
+      <p class="cat-sub">${subtitle}</p>`;
+
+    if (!filtered.length) {
+      gridEl.innerHTML = `<div class="empty-state">조건에 맞는 앱이 없습니다.</div>`;
+    } else {
+      gridEl.innerHTML = `<div class="ma-grid">${filtered.map((a, i) => P.renderAppCard(a, i)).join('')}</div>`;
+      P.bindCardMotion(gridEl);
+    }
+  }
+
+  function syncDock() {
+    document.querySelectorAll('#cat-dock [data-cat]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.cat === state.cat);
+    });
+    document.querySelectorAll('#cat-dock [data-dev]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.dev === state.device);
+    });
+  }
+
+  document.getElementById('portal-chrome').innerHTML = `
+    ${P.renderMotionBackdrop()}
+    <div class="ma-content-layer">
+      ${P.renderHeader('', false)}
+      <main class="ma-wrap">
+        <section class="cat-hero">
+          <div id="cat-header"></div>
+        </section>
+
+        <div class="ma-dock" id="cat-dock">
+          <div class="ma-cat-tabs" role="tablist" aria-label="카테고리 전환">
+            <a class="ma-tab" href="index.html">홈 전체 <span class="cnt">${APPS.length}</span></a>
+            ${CATEGORY_ORDER.map(key => {
+              const meta = CATEGORY_META[key];
+              const cnt = APPS.filter(a => a.category === key).length;
+              return `<button class="ma-tab ${key === state.cat ? 'active' : ''}" type="button" data-cat="${key}">${meta.label} <span class="cnt">${cnt}</span></button>`;
+            }).join('')}
+          </div>
+          <div class="ma-dev-group" aria-label="기기 지원 필터">
+            <button class="ma-dev-btn active" type="button" data-dev="all">전체</button>
+            <button class="ma-dev-btn" type="button" data-dev="desktop">🖥️ PC</button>
+            <button class="ma-dev-btn" type="button" data-dev="mobile">📱 모바일</button>
+          </div>
+        </div>
+
+        <section class="ma-section" id="cat-grid-root"></section>
+        ${P.renderFooter(false)}
+      </main>
+    </div>
+    ${P.renderShuffleModal()}
+  `;
+
+  renderCategoryContent();
+  P.initScrollProgress();
+
+  const shuffle = P.initShuffleModal(() => {
+    if (state.cat && CATEGORY_META[state.cat]) {
+      return APPS.filter(a => a.category === state.cat);
+    }
+    return APPS;
+  });
+  document.getElementById('btn-shuffle')?.addEventListener('click', shuffle.open);
+
+  document.getElementById('ma-search')?.addEventListener('input', e => {
+    state.query = e.target.value;
+    renderCategoryContent();
+  });
+
+  document.querySelectorAll('#cat-dock [data-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.cat = btn.dataset.cat;
+      const nextUrl = new URL(location.href);
+      nextUrl.searchParams.set('cat', state.cat);
+      history.replaceState(null, '', nextUrl);
+      syncDock();
+      renderCategoryContent();
+    });
+  });
+
+  document.querySelectorAll('#cat-dock [data-dev]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.device = btn.dataset.dev;
+      syncDock();
+      renderCategoryContent();
+    });
+  });
+})();
 </script>
 </body>
 </html>

@@ -20,6 +20,7 @@
 | 2026-07-12 | Exclusive에 외부 앱 5번째 추가: PDF 페이지 캡처기(`capture-docs-production.up.railway.app`) — PDF에서 원하는 페이지를 이미지로 캡처해 ZIP 다운로드, 데스크탑/모바일 모두 지원(사용자 명시) |
 | 2026-07-14 | 랜딩 페이지 헤더에 외부 무료 카운터 서비스(`api.counterapi.dev`) 기반 누적 방문자 수 뱃지 추가. 백엔드가 없는 정적 사이트라 진짜 누적 카운트를 모든 방문자에게 동일하게 보여주려면 외부 서비스가 불가피함 — `api.countapi.xyz`는 서비스 중단 확인되어 제외, counterapi.dev로 대체. 실패 시 뱃지를 조용히 숨기는 fallback 처리. 이후 카운터가 헤더에서 너무 도드라진다는 피드백으로 풋터로 이동, 풋터 문구도 저작권 표기로 변경 |
 | 2026-07-18 | Exclusive에 외부 앱 6번째 추가: 3D 체스(`threedchess-mpjo.onrender.com`) — 제작자가 본인이 아닌 지인(TJ.Choi)이라 "Made by TJ.Choi" 뱃지 표시, devices 미지정으로 기기 뱃지 없음. 이후 사용자가 지원 스펙(데스크탑/모바일/온라인 대전)을 뒤늦게 알려줘 devices를 채우고, "온라인 대전"처럼 기기 지원과 성격이 다른 항목을 위해 `features`/`FEATURE_META`/`featureBadgesHtml()` — device-badge와 다른 시안색 "기능 배지" — 를 신설. 앞으로 신규 앱 추가 시 지원 스펙이 누락되면 추가 전에 먼저 질문하도록 규칙화 |
+| 2026-12-28 | **JINI Apps Collection 전면 디자인 개편** (`redesign/jini-apps-collection` 브랜치): 보라색 글래스 초기 디자인을 옵시디언(`#0B0C0F`) + 샴페인 샌드(`#E8C589`) + 민트 틸(`#5EEAD4`) 스튜디오 컨셉(시안 C)으로 개편. 공통 스타일/런타임을 `portal.css`·`portal.js`로 분리하고, 전용 2×2 벤토 타일 엠블럼(헤더·`favicon.svg`) 및 공식 산본지니 `M1` 화이트 모노크롬 크레딧(푸터) 적용. `Space Grotesk` + `SUIT Variable` + `JetBrains Mono` 서체 도입, GPU 가속 CSS+SVG 배경 모션 패턴, 3단 플렉스 Pick 카드 덱, 무한 앱 티커, 실시간 검색(`⌘K`)·카테고리/기기 필터, 슬롯머신 랜덤 앱 런처, 3D 미세 틸트/리플 효과 구현. 기존 섹션 카운트 불일치 및 `category.html` 동적 타이틀/OG 메타데이터 누락도 함께 해결 |
 
 ## 현재 앱 목록 (17개, 자체 제작 11 + 외부 링크 6)
 
@@ -45,19 +46,17 @@
 | capture-docs | PDF 페이지 캡처기 *(외부 링크)* | exclusive | desktop, mobile |
 | 3d-chess | 3D 체스 *(외부 링크, Made by TJ.Choi)* | exclusive | desktop, mobile · 🌐 온라인 대전 |
 
-카테고리: ⭐ Exclusive(6, 외부 링크 전용) · 🎮 게임(6, 카드 4개 초과라 "더보기" 있음) · 🛠️ 도구 & 크리에이티브(3) · 🧘 라이프스타일(2).
+카테고리: ⭐ Exclusive(6, 외부 링크 전용) · 🎮 게임(6) · 🛠️ 도구 & 크리에이티브(3) · 🧘 라이프스타일(2).
 
 ## 랜딩 페이지 구조 (현재)
 
-- `index.html`: 히어로 타이틀 + 섹션 목록(`#sections-root`에 JS로 동적 렌더링)
-  - **Featured**: 출시일 최신순 4개, 왼쪽=최신. Exclusive(외부 링크) 앱도 `released` 기준으로 동일하게 경쟁하며 예외 없음
-  - **Updated**: `apps-data.js`의 `updated` 필드가 있는 앱만, 최신순. (파비콘/OG처럼 전체 앱을 일괄 건드리는 메타데이터 커밋은 "업데이트"로 치지 않음 — 실질적 기능/디자인 변경만 인정)
-  - **Exclusive**: 외부 링크(다른 도메인)로 제공되는 앱 전용 카테고리. Updated와 게임 사이에 위치. 카드 클릭 시 `target="_blank"`로 새 탭에서 열림. `devices`는 사용자가 명시한 것만 표기하고, 미지정 시 뱃지 자체를 표시하지 않음(임의 추정 금지)
-  - **카테고리 섹션**(Exclusive/게임/도구/라이프스타일): 출시일 오름차순, 카테고리당 4개까지 표시 + 5개 이상이면 "더보기 → `category.html?cat=<key>`"
-  - 각 섹션 제목의 아이콘은 이모지가 아니라 **모노그램**(글자 1개 + 그라디언트 배경, `SECTION_MONOGRAMS`/`monogramHtml()`)
-  - 각 섹션은 가로 슬라이더(스크롤 스냅) + 좌우 화살표. 화살표는 콘텐츠가 실제로 뷰포트를 넘칠 때만 표시(데스크탑/모바일 구분 없이 순수 오버플로 기반)
-- `category.html`: `?cat=exclusive|games|tools|lifestyle` 쿼리로 해당 카테고리 전체 목록을 그리드로 표시. 페이지 타이틀에도 동일한 모노그램 사용
-- `apps-data.js`: 두 페이지가 공유하는 앱 메타데이터(제목/설명/아이콘/색상/카테고리/출시일/업데이트일/devices/external) + `deviceBadgesHtml()`/`monogramHtml()`/`cardLinkAttrs()` 헬퍼. **캐시 무효화를 위해 `<script src="apps-data.js?v=N">` 버전 쿼리를 씀 — 이 파일을 고치면 N도 반드시 올릴 것** (안 올리면 실사용자가 배포 후에도 구버전 캐시를 볼 수 있는 실제 버그였음, 2026-07-07 발견/수정)
+- `portal.css` / `portal.js`: `index.html`과 `category.html`이 공유하는 디자인 시스템, GPU 가속 CSS+SVG 배경 모션 패턴, 헤더(전용 2×2 벤토 타일 엠블럼 + `JINI Apps Collection` + `⌘K` 검색 + 랜덤 런처), 푸터(공식 산본지니 `M1` 화이트 모노크롬 크레딧 + 방문자 수), 카드 렌더링/3D 틸트/클릭 리플 런타임
+- `index.html`: 히어로(타이틀 + 통계 + 3단 플렉스 Pick 카드 덱) → 무한 앱 티커 → 카테고리·기기 필터 독 → `#catalog-sections`
+  - **Featured**: 출시일 최신순 4개를 비대칭 벤토(1대형 리드 + 3컴팩트 카드)로 노출. Exclusive(외부 링크) 앱도 `released` 기준으로 동일하게 경쟁
+  - **Updated**: `apps-data.js`의 `updated` 필드가 있는 앱만 최신순 노출
+  - **카테고리 섹션**(Exclusive/게임/도구/라이프스타일): 출시일 오름차순, 헤더에 실제 전체 앱 수 표시 + 최대 6개 노출 + `category.html?cat=<key>` 이동 링크
+- `category.html`: `?cat=exclusive|games|tools|lifestyle` 쿼리로 해당 카테고리 전체 목록을 그리드로 표시. 동적 `document.title`, OG/Twitter 메타태그, 상단 카테고리 탭 전환 및 검색/기기 필터 지원
+- `apps-data.js`: 두 페이지가 공유하는 앱 메타데이터 단일 소스 + 헬퍼 함수. 캐시 무효화를 위해 `<script src="apps-data.js?v=N">` 버전 쿼리 유지
 
 ## 공통 기술 패턴
 
