@@ -91,7 +91,6 @@
               <input id="ma-search" type="search" placeholder="앱 이름, 기능, 제작자 검색..." value="${escapeHtml(query)}" aria-label="앱 검색">
               <span class="ma-kbd" aria-hidden="true">⌘K</span>
             </div>
-            <button class="ma-cta-btn" type="button" id="btn-shuffle">🎲 랜덤</button>
           </div>
         </div>
       </header>`;

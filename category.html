@@ -28,13 +28,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="portal.css?v=1">
+<link rel="stylesheet" href="portal.css?v=2">
 </head>
 <body>
 <div id="portal-chrome"></div>
 
 <script src="apps-data.js?v=11"></script>
-<script src="portal.js?v=1"></script>
+<script src="portal.js?v=2"></script>
 <script>
 (function () {
   const P = window.JiniPortal;
@@ -129,19 +129,16 @@
         ${P.renderFooter(false)}
       </main>
     </div>
-    ${P.renderShuffleModal()}
   `;
 
   renderCategoryContent();
   P.initScrollProgress();
-
-  const shuffle = P.initShuffleModal(() => {
-    if (state.cat && CATEGORY_META[state.cat]) {
-      return APPS.filter(a => a.category === state.cat);
+  window.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.getElementById('ma-search')?.focus();
     }
-    return APPS;
   });
-  document.getElementById('btn-shuffle')?.addEventListener('click', shuffle.open);
 
   document.getElementById('ma-search')?.addEventListener('input', e => {
     state.query = e.target.value;

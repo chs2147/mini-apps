@@ -28,13 +28,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="portal.css?v=1">
+<link rel="stylesheet" href="portal.css?v=2">
 </head>
 <body>
 <div id="portal-chrome"></div>
 
 <script src="apps-data.js?v=11"></script>
-<script src="portal.js?v=1"></script>
+<script src="portal.js?v=2"></script>
 <script>
 (function () {
   const P = window.JiniPortal;
@@ -305,7 +305,6 @@
   P.initVisitorCounter();
 
   const shuffle = P.initShuffleModal(() => APPS);
-  document.getElementById('btn-shuffle')?.addEventListener('click', shuffle.open);
   document.getElementById('btn-hero-shuffle')?.addEventListener('click', shuffle.open);
   document.getElementById('btn-explore')?.addEventListener('click', () => {
     document.getElementById('catalog-dock')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
