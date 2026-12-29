@@ -28,12 +28,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="portal.css?v=3">
+<link rel="stylesheet" href="portal.css?v=4">
 </head>
 <body>
 <div id="portal-chrome"></div>
 
-<script src="apps-data.js?v=12"></script>
+<script src="apps-data.js?v=13"></script>
 <script src="portal.js?v=2"></script>
 <script>
 (function () {
@@ -80,7 +80,10 @@
 
     headEl.innerHTML = `
       <a class="cat-back-link" href="index.html">← 홈으로 돌아가기</a>
-      <h1 class="cat-h1">${monogramHtml(state.cat)} ${meta.label} <span class="ma-sec-count">${filtered.length}</span></h1>
+      <div class="ma-sec-title-group tone-${sectionTone(state.cat)}">
+        ${sectionKickerHtml(state.cat)}
+        <h1 class="cat-h1">${meta.label} <span class="ma-sec-count">${filtered.length}</span></h1>
+      </div>
       <p class="cat-sub">${subtitle}</p>`;
 
     if (!filtered.length) {

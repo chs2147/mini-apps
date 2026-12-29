@@ -28,12 +28,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="portal.css?v=3">
+<link rel="stylesheet" href="portal.css?v=4">
 </head>
 <body>
 <div id="portal-chrome"></div>
 
-<script src="apps-data.js?v=12"></script>
+<script src="apps-data.js?v=13"></script>
 <script src="portal.js?v=2"></script>
 <script>
 (function () {
@@ -138,6 +138,28 @@
       </div>`;
   }
 
+  function sectionHeaderHtml(key, title, count, rightHtml = '') {
+    return `
+      <div class="ma-sec-head">
+        <div class="ma-sec-title-group tone-${sectionTone(key)}">
+          ${sectionKickerHtml(key)}
+          <h2 class="ma-sec-title">${title} <span class="ma-sec-count">${count}</span></h2>
+        </div>
+        ${rightHtml}
+      </div>`;
+  }
+
+  function renderJumpBar() {
+    return `
+      <nav class="cat-jump-bar" id="cat-jump-bar" aria-label="카테고리 빠른 이동">
+        ${CATEGORY_ORDER.map(cat => {
+          const label = (SECTION_META[cat] && SECTION_META[cat].shortLabel) || CATEGORY_META[cat].label;
+          return `<button class="cat-jump-btn" type="button" data-jump-sec="sec-${cat}">${label}</button>`;
+        }).join('')}
+        <button class="cat-jump-top" type="button" id="btn-jump-top" aria-label="맨 위로">↑</button>
+      </nav>`;
+  }
+
   function renderCatalog() {
     const container = document.getElementById('catalog-sections');
     const isFiltered = state.cat !== 'all' || state.device !== 'all' || state.query.trim().length > 0;
@@ -145,11 +167,8 @@
     if (!isFiltered) {
       const [lead, ...restFeatured] = featured;
       let html = `
-        <section class="ma-section" data-section="featured">
-          <div class="ma-sec-head">
-            <h2 class="ma-sec-title">${monogramHtml('featured')} Featured <span class="ma-sec-count">${featured.length}</span></h2>
-            <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-3);">NEWEST</span>
-          </div>
+        <section class="ma-section" id="sec-featured" data-section="featured">
+          ${sectionHeaderHtml('featured', 'Featured', featured.length)}
           <div class="ma-bento">
             <a class="k-card lead anim-in" style="--stagger:30ms" href="${lead.href}" ${cardLinkAttrs(lead)}>
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -188,10 +207,8 @@
 
       if (updated.length) {
         html += `
-          <section class="ma-section" data-section="updated">
-            <div class="ma-sec-head">
-              <h2 class="ma-sec-title">${monogramHtml('updated')} Updated <span class="ma-sec-count">${updated.length}</span></h2>
-            </div>
+          <section class="ma-section has-divider" id="sec-updated" data-section="updated">
+            ${sectionHeaderHtml('updated', 'Updated', updated.length)}
             <div class="ma-grid">
               ${updated.map((a, i) => P.renderAppCard(a, i, '<span class="k-tag sky">UPDATED</span>')).join('')}
             </div>
@@ -207,11 +224,8 @@
         const moreLabel = catApps.length > 6 ? `전체 ${catApps.length}개 보기 →` : '모아보기 →';
 
         html += `
-          <section class="ma-section" data-section="${cat}">
-            <div class="ma-sec-head">
-              <h2 class="ma-sec-title">${monogramHtml(cat)} ${meta.label} <span class="ma-sec-count">${catApps.length}</span></h2>
-              <a class="ma-sec-more" href="category.html?cat=${cat}">${moreLabel}</a>
-            </div>
+          <section class="ma-section has-divider" id="sec-${cat}" data-section="${cat}">
+            ${sectionHeaderHtml(cat, meta.label, catApps.length, `<a class="ma-sec-more" href="category.html?cat=${cat}">${moreLabel}</a>`)}
             <div class="ma-grid">
               ${visible.map((a, i) => P.renderAppCard(a, i)).join('')}
             </div>
@@ -224,7 +238,10 @@
       const heading = state.query.trim()
         ? `"${P.escapeHtml(state.query.trim())}" 검색 결과`
         : (state.cat === 'all' ? '전체 앱' : CATEGORY_META[state.cat].label);
-      const monogram = state.cat !== 'all' && !state.query.trim() ? monogramHtml(state.cat) : '';
+      const toneKey = state.cat !== 'all' && !state.query.trim() ? state.cat : 'featured';
+      const kicker = state.query.trim()
+        ? '<div class="ma-sec-kicker tone-sand">SEARCH RESULTS</div>'
+        : (state.cat !== 'all' ? sectionKickerHtml(state.cat) : '<div class="ma-sec-kicker tone-mint">FILTERED VIEW</div>');
       const catLink = state.cat !== 'all' && !state.query.trim() && state.device === 'all'
         ? `<a class="ma-sec-more" href="category.html?cat=${state.cat}">카테고리 전용 페이지 →</a>`
         : `<button class="ma-sec-more" type="button" id="btn-reset-filter">필터 초기화 ✕</button>`;
@@ -232,7 +249,10 @@
       container.innerHTML = `
         <section class="ma-section">
           <div class="ma-sec-head">
-            <h2 class="ma-sec-title">${monogram} ${heading} <span class="ma-sec-count">${filtered.length}</span></h2>
+            <div class="ma-sec-title-group tone-${sectionTone(toneKey)}">
+              ${kicker}
+              <h2 class="ma-sec-title">${heading} <span class="ma-sec-count">${filtered.length}</span></h2>
+            </div>
             ${catLink}
           </div>
           ${filtered.length
@@ -244,6 +264,32 @@
     }
 
     P.bindCardMotion(container);
+    updateJumpBar();
+  }
+
+  function updateJumpBar() {
+    const bar = document.getElementById('cat-jump-bar');
+    const dock = document.getElementById('catalog-dock');
+    if (!bar || !dock) return;
+
+    const isFiltered = state.cat !== 'all' || state.device !== 'all' || state.query.trim().length > 0;
+    const dockPassed = dock.getBoundingClientRect().bottom < 90;
+    bar.classList.toggle('visible', !isFiltered && dockPassed);
+
+    if (isFiltered || !dockPassed) return;
+
+    let activeSec = null;
+    const threshold = window.innerHeight * 0.38;
+    CATEGORY_ORDER.forEach(cat => {
+      const sec = document.getElementById(`sec-${cat}`);
+      if (sec && sec.getBoundingClientRect().top <= threshold) {
+        activeSec = `sec-${cat}`;
+      }
+    });
+
+    bar.querySelectorAll('[data-jump-sec]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.jumpSec === activeSec);
+    });
   }
 
   function syncDockActive() {
@@ -297,12 +343,24 @@
         ${P.renderFooter(true)}
       </main>
     </div>
+    ${renderJumpBar()}
     ${P.renderShuffleModal()}
   `;
 
   renderCatalog();
   P.initScrollProgress();
   P.initVisitorCounter();
+
+  window.addEventListener('scroll', updateJumpBar, { passive: true });
+
+  document.querySelectorAll('#cat-jump-bar [data-jump-sec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById(btn.dataset.jumpSec)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  document.getElementById('btn-jump-top')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   const shuffle = P.initShuffleModal(() => APPS);
   document.getElementById('btn-hero-shuffle')?.addEventListener('click', shuffle.open);

@@ -672,86 +672,167 @@ a {
   color: var(--mint);
 }
 
-/* ── Sections & Cards ── */
+/* ── Sections & Editorial Category Headers (Icon-Free) ── */
 .ma-section {
-  margin-bottom: 42px;
+  margin-bottom: 48px;
+  scroll-margin-top: 84px;
+}
+.ma-section.has-divider {
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
 }
 .ma-sec-head {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
+.ma-sec-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 14px;
+  position: relative;
+}
+.ma-sec-title-group::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 99px;
+  background: var(--accent-bar, var(--sand));
+}
+.ma-sec-title-group.tone-sand  { --accent-bar: var(--sand); }
+.ma-sec-title-group.tone-mint  { --accent-bar: var(--mint); }
+.ma-sec-title-group.tone-sky   { --accent-bar: var(--sky); }
+.ma-sec-title-group.tone-ivory { --accent-bar: rgba(244, 243, 239, 0.72); }
+
+.ma-sec-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.ma-sec-kicker.tone-sand  { color: var(--sand); }
+.ma-sec-kicker.tone-mint  { color: var(--mint); }
+.ma-sec-kicker.tone-sky   { color: var(--sky); }
+.ma-sec-kicker.tone-ivory { color: var(--text-2); }
+
 .ma-sec-title {
-  font-size: 19px;
+  font-size: clamp(1.25rem, 2.2vw, 1.48rem);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   display: flex;
   align-items: center;
-  gap: 9px;
-}
-.section-monogram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  color: var(--sand);
-  flex-shrink: 0;
-}
-.section-monogram svg {
-  width: 15px;
-  height: 15px;
-  display: block;
-}
-.section-monogram.tone-sand {
-  color: var(--sand);
-  border-color: rgba(232, 197, 137, 0.24);
-  background: rgba(232, 197, 137, 0.08);
-}
-.section-monogram.tone-mint {
-  color: var(--mint);
-  border-color: rgba(94, 234, 212, 0.24);
-  background: rgba(94, 234, 212, 0.08);
-}
-.section-monogram.tone-sky {
-  color: var(--sky);
-  border-color: rgba(125, 211, 252, 0.24);
-  background: rgba(125, 211, 252, 0.08);
-}
-.section-monogram.tone-ivory {
-  color: var(--text);
-  border-color: rgba(244, 243, 239, 0.18);
-  background: rgba(244, 243, 239, 0.06);
+  gap: 10px;
 }
 .ma-sec-count {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 99px;
   background: var(--card-bg);
   border: 1px solid var(--line);
   color: var(--text-2);
 }
 .ma-sec-more {
-  border: none;
-  background: transparent;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-2);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 99px;
   cursor: pointer;
   text-decoration: none;
   font-family: inherit;
   white-space: nowrap;
-  transition: color 0.15s ease;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 .ma-sec-more:hover {
   color: var(--sand);
+  border-color: rgba(232, 197, 137, 0.4);
+  background: var(--sand-soft);
+}
+
+/* ── Floating Bottom Category ScrollSpy Jump Bar ── */
+.cat-jump-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 99px;
+  background: rgba(15, 17, 23, 0.88);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s var(--ease), transform 0.28s var(--ease);
+}
+.cat-jump-bar::-webkit-scrollbar {
+  display: none;
+}
+.cat-jump-bar.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.cat-jump-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 99px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.cat-jump-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+.cat-jump-btn.active {
+  background: var(--text);
+  color: #0B0C0F;
+}
+.cat-jump-top {
+  border: none;
+  border-left: 1px solid var(--line);
+  margin-left: 2px;
+  padding: 6px 10px 6px 12px;
+  background: transparent;
+  color: var(--sand);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.cat-jump-top:hover {
+  color: #F4DFAF;
 }
 
 .ma-bento {
@@ -982,15 +1063,6 @@ a {
   align-items: center;
   gap: 12px;
 }
-.cat-h1 .section-monogram {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-}
-.cat-h1 .section-monogram svg {
-  width: 21px;
-  height: 21px;
-}
 .cat-sub {
   margin-top: 8px;
   color: var(--text-2);
@@ -1000,7 +1072,7 @@ a {
 /* ── Footer (Official M1 White Monochrome SanbonJINI Brand Credit) ── */
 .ma-footer {
   margin-top: 44px;
-  padding: 26px 0 46px;
+  padding: 26px 0 84px;
   border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -1216,6 +1288,9 @@ a {
   }
   .ma-kbd {
     display: none;
+  }
+  .ma-section {
+    scroll-margin-top: 118px;
   }
   .ma-hero {
     padding: 26px 0 22px;
