@@ -16,4 +16,4 @@
   - **신규 앱 추가 요청에 지원 스펙(데스크탑/모바일 등 devices)이 누락되어 있으면, 임의로 추정하거나 비워두고 넘어가지 말고 앱을 추가하기 전에 반드시 사용자에게 먼저 질문한다.**
   - 기기 지원 여부(`devices`)와 별개로 **앱 자체의 기능/특성**(예: 온라인 대전)은 `features` 배열에 담아 `FEATURE_META`에 정의하고 `featureBadgesHtml()`로 렌더링한다. device-badge와는 다른 강조 색상(시안 계열)을 써서 "어디서 도는지"와 "무엇을 지원하는지"가 한눈에 구분되게 한다. 새 기능 태그가 필요하면 `FEATURE_META`에 항목을 추가할 것.
   - Exclusive 앱이 **본인이 아닌 제3자가 만든 앱**이면 `apps-data.js`에서 해당 항목에 `author: '<이름>'`을 지정한다. 카드에 `authorBadgeHtml()`이 자동으로 "👤 Made by &lt;이름&gt;" 뱃지를 눈에 띄게(강조 색상) 표시해, 직접 만든 앱과 혼동되지 않게 한다. 본인이 만든 앱에는 `author` 필드를 넣지 않는다.
-- **섹션 제목(Featured/Updated/Exclusive/카테고리) 앞의 아이콘은 이모지 대신 모노그램 스타일로 표시한다.** `apps-data.js`의 `SECTION_MONOGRAMS`에 키(섹션/카테고리 키)별 글자+그라디언트를 정의하고 `monogramHtml(key)`로 렌더링한다. 새 섹션/카테고리를 추가하면 여기에도 항목을 추가할 것.
+- **섹션 제목(Featured/Updated/Exclusive/카테고리) 앞의 아이콘은 이모지나 이니셜 대신 사이트 톤에 맞춘 통일된 미니멀 SVG 라인 아이콘으로 표시한다.** `apps-data.js`의 `SECTION_ICONS`에 키(섹션/카테고리 키)별 `tone`(`sand`/`mint`/`sky`/`ivory`)과 SVG 패스를 정의하고 `monogramHtml(key)`로 렌더링한다. 새 섹션/카테고리를 추가하면 여기에도 항목을 추가할 것.

@@ -25,6 +25,7 @@
 | 2026-12-28 | Exclusive 외부 앱 2종 추가: **Typhoon Lens**(`chs2147.github.io/zoom-earth/`), **Marble Circuits**(`marble-circuits-championship.vercel.app/`) — 모두 본인 제작(`author` 미표기), 데스크탑·모바일 지원(사용자 명시), Featured/Pick 최신 추천 자동 배치 (`apps-data.js?v=10` 갱신) |
 | 2026-12-28 | Exclusive 외부 앱 **CAROMBO ARENA**(`carombo-arena.vercel.app/`) 추가 — 본인 제작(`author` 미표기), 데스크탑·모바일 지원 + `🌐 온라인 대전` 기능 배지 적용 (`apps-data.js?v=11` 갱신) |
 | 2026-12-28 | 개편 디자인(JINI Apps Collection)에 맞춰 `icon-512.png`(512×512, 2×2 벤토 타일 엠블럼) 및 `og-image.png`(1200×630, 옵시디언+패턴+주요 앱 프리뷰) 재생성. 전체 페이지(`index.html`, `category.html`, `apps/*/index.html`)에 파비콘·OG 캐시 무효화 쿼리(`?v=2`) 일괄 적용 (메타데이터성 변경이라 앱 `updated` 미갱신) |
+| 2026-12-29 | 섹션 제목 앞의 구버전 그라디언트 이니셜 뱃지(`F/U/E/G/T/L`)를 제거하고, 사이트 팔레트(sand/mint/sky/ivory)에 맞춘 통일된 미니멀 SVG 라인 아이콘(`SECTION_ICONS`)으로 전면 교체 (`apps-data.js?v=12`, `portal.css?v=3`) |
 
 ## 현재 앱 목록 (19개, 자체 제작 11 + 외부 링크 8)
 

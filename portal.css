@@ -695,15 +695,38 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 800;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--sand);
   flex-shrink: 0;
+}
+.section-monogram svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.section-monogram.tone-sand {
+  color: var(--sand);
+  border-color: rgba(232, 197, 137, 0.24);
+  background: rgba(232, 197, 137, 0.08);
+}
+.section-monogram.tone-mint {
+  color: var(--mint);
+  border-color: rgba(94, 234, 212, 0.24);
+  background: rgba(94, 234, 212, 0.08);
+}
+.section-monogram.tone-sky {
+  color: var(--sky);
+  border-color: rgba(125, 211, 252, 0.24);
+  background: rgba(125, 211, 252, 0.08);
+}
+.section-monogram.tone-ivory {
+  color: var(--text);
+  border-color: rgba(244, 243, 239, 0.18);
+  background: rgba(244, 243, 239, 0.06);
 }
 .ma-sec-count {
   font-family: var(--font-mono);
@@ -958,6 +981,15 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+.cat-h1 .section-monogram {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.cat-h1 .section-monogram svg {
+  width: 21px;
+  height: 21px;
 }
 .cat-sub {
   margin-top: 8px;

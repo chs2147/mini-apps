@@ -52,21 +52,40 @@ const FEATURE_META = {
   online: { label: '온라인 대전', icon: '🌐' },
 };
 
-/* Monogram badges replace emoji for section headers (Featured/Updated/
-   category titles). Each entry: single-letter label + gradient colors. */
-const SECTION_MONOGRAMS = {
-  featured:  { letter: 'F', from: '#a78bfa', to: '#38bdf8' },
-  updated:   { letter: 'U', from: '#38bdf8', to: '#34d399' },
-  exclusive: { letter: 'E', from: '#ff2e9a', to: '#7b2fff' },
-  games:     { letter: 'G', from: '#38bdf8', to: '#6366f1' },
-  tools:     { letter: 'T', from: '#14b8a6', to: '#2de2ff' },
-  lifestyle: { letter: 'L', from: '#a78bfa', to: '#34d399' },
+/* Unified minimal SVG line icons for section headers (Featured/Updated/
+   category titles). Keeps a single cohesive stroke style matching the
+   obsidian/sand/mint palette instead of rainbow initial letters. */
+const SECTION_ICONS = {
+  featured: {
+    tone: 'sand',
+    svg: '<path d="M12 3l2.1 6.4L20.5 11.5l-6.4 2.1L12 20l-2.1-6.4L3.5 11.5l6.4-2.1z"/>',
+  },
+  updated: {
+    tone: 'sky',
+    svg: '<path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4.5V9h-4.5"/>',
+  },
+  exclusive: {
+    tone: 'sand',
+    svg: '<path d="M12 3.5l7.5 6-7.5 11-7.5-11 7.5-6z"/><path d="M4.5 9.5h15"/>',
+  },
+  games: {
+    tone: 'mint',
+    svg: '<rect x="3" y="7" width="18" height="10" rx="4.5"/><path d="M8 10v4M6 12h4"/><circle cx="15.2" cy="11.1" r="0.85" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.1" r="0.85" fill="currentColor" stroke="none"/>',
+  },
+  tools: {
+    tone: 'mint',
+    svg: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#0B0C0F"/><circle cx="15.5" cy="12" r="2" fill="#0B0C0F"/><circle cx="10.5" cy="17" r="2" fill="#0B0C0F"/>',
+  },
+  lifestyle: {
+    tone: 'ivory',
+    svg: '<circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3.5 12h2M18.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  },
 };
 
 function monogramHtml(key) {
-  const m = SECTION_MONOGRAMS[key];
-  if (!m) return '';
-  return `<span class="section-monogram" style="background:linear-gradient(135deg, ${m.from}, ${m.to})">${m.letter}</span>`;
+  const item = SECTION_ICONS[key];
+  if (!item) return '';
+  return `<span class="section-monogram tone-${item.tone}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${item.svg}</svg></span>`;
 }
 
 function deviceBadgesHtml(app) {
